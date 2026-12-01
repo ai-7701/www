@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAA Lab — Design &amp; Analysis of Algorithms</title>
+  <style>
+:root{
+  --bg:#f4f6fb;
+  --bg-grad:radial-gradient(circle at 12% 10%,rgba(99,102,241,.10),transparent 38%),radial-gradient(circle at 88% 85%,rgba(14,165,233,.09),transparent 40%);
+  --card:rgba(255,255,255,.86);
+  --card-solid:#ffffff;
+  --text:#131826;
+  --muted:#5b6478;
+  --accent:#4f46e5;
+  --accent-2:#0ea5e9;
+  --accent-glow:rgba(79,70,229,.18);
+  --border:rgba(15,23,42,.09);
+  --code:#0b1120;
+  --codehead:#151f36;
+  --codetext:#e2e8f0;
+  --shadow:0 10px 30px -10px rgba(15,23,42,.08);
+  --shadow-hover:0 18px 36px -12px rgba(79,70,229,.22);
+}
+:root[data-theme=dark]{
+  --bg:#080c14;
+  --bg-grad:radial-gradient(circle at 15% 8%,rgba(129,140,248,.14),transparent 40%),radial-gradient(circle at 85% 88%,rgba(56,189,248,.11),transparent 42%);
+  --card:rgba(17,24,39,.74);
+  --card-solid:#111827;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --accent:#818cf8;
+  --accent-2:#38bdf8;
+  --accent-glow:rgba(129,140,248,.22);
+  --border:rgba(148,163,184,.14);
+  --code:#060911;
+  --codehead:#0f172a;
+  --codetext:#e2e8f0;
+  --shadow:0 12px 32px -12px rgba(0,0,0,.55);
+  --shadow-hover:0 20px 40px -12px rgba(129,140,248,.25);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#080c14;
+    --bg-grad:radial-gradient(circle at 15% 8%,rgba(129,140,248,.14),transparent 40%),radial-gradient(circle at 85% 88%,rgba(56,189,248,.11),transparent 42%);
+    --card:rgba(17,24,39,.74);
+    --card-solid:#111827;
+    --text:#f1f5f9;
+    --muted:#94a3b8;
+    --accent:#818cf8;
+    --accent-2:#38bdf8;
+    --accent-glow:rgba(129,140,248,.22);
+    --border:rgba(148,163,184,.14);
+    --code:#060911;
+    --codehead:#0f172a;
+    --codetext:#e2e8f0;
+    --shadow:0 12px 32px -12px rgba(0,0,0,.55);
+    --shadow-hover:0 20px 40px -12px rgba(129,140,248,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background-color:var(--bg);
+  background-image:var(--bg-grad);
+  background-attachment:fixed;
+  color:var(--text);
+  font:15.5px/1.65 'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.top{
+  position:sticky;top:0;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 28px;
+  background:var(--card);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.brand{
+  font-weight:800;font-size:1.2rem;letter-spacing:-.02em;
+  text-decoration:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+#theme{
+  background:var(--card-solid);border:1px solid var(--border);color:var(--text);
+  border-radius:10px;padding:6px 12px;cursor:pointer;font-size:1rem;
+  transition:transform .15s,border-color .2s,box-shadow .2s;
+}
+#theme:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);transform:translateY(-1px)}
+.wrap{max-width:1020px;margin:0 auto;padding:32px 20px 72px}
+.hero{text-align:center;padding:24px 0 34px}
+.hero h1{
+  margin:0 0 10px;font-size:clamp(1.75rem,3.5vw,2.45rem);font-weight:800;letter-spacing:-.03em;
+  background:linear-gradient(135deg,var(--text) 35%,var(--accent));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{color:var(--muted);margin:0 auto 22px;max-width:600px;font-size:1.02rem}
+#q{
+  width:100%;max-width:460px;padding:12px 18px;
+  border-radius:12px;border:1px solid var(--border);
+  background:var(--card);backdrop-filter:blur(10px);
+  color:var(--text);font-size:.98rem;outline:none;
+  box-shadow:var(--shadow);
+  transition:border-color .2s,box-shadow .2s;
+}
+#q:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-glow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.exp{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:16px;padding:20px;
+  text-decoration:none;color:inherit;
+  box-shadow:var(--shadow);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s;
+}
+.exp:hover{
+  transform:translateY(-4px);
+  border-color:var(--accent);
+  box-shadow:var(--shadow-hover);
+}
+.exp h3{margin:12px 0 7px;font-size:1.12rem;font-weight:700;letter-spacing:-.01em}
+.exp p{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.55}
+.exp small{
+  align-self:flex-start;
+  color:var(--accent);background:var(--accent-glow);
+  padding:3px 10px;border-radius:999px;font-weight:700;font-size:.78rem;letter-spacing:.01em;
+}
+.num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:36px;height:36px;padding:0 8px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;font-weight:800;font-size:.95rem;
+  box-shadow:0 4px 12px var(--accent-glow);
+}
+h1{font-size:clamp(1.45rem,2.8vw,2rem);letter-spacing:-.02em;margin:10px 0 18px}
+h1 .num{margin-right:10px;vertical-align:middle}
+.crumb{color:var(--muted);font-size:.9rem;margin:0}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumb a:hover{text-decoration:underline}
+.card{
+  background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin:18px 0;
+  box-shadow:var(--shadow);
+  transition:border-color .2s;
+}
+.card:hover{border-color:rgba(129,140,248,.3)}
+.card h2{
+  margin:0 0 12px;font-size:1.08rem;font-weight:700;color:var(--accent);
+  display:flex;align-items:center;gap:8px;letter-spacing:-.01em;
+}
+.card h2::before{
+  content:"";display:inline-block;width:4px;height:16px;border-radius:4px;
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));
+}
+.card h3{margin:16px 0 8px;font-size:.92rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.card ol{margin:0;padding-left:22px}
+.card ol li{margin-bottom:6px}
+.card p{margin:0}
+.rec{
+  font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.93rem;
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 14px;
+}
+.codehead{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--codehead);color:#cbd5e1;
+  padding:10px 16px;border-radius:12px 12px 0 0;
+  border:1px solid rgba(148,163,184,.14);border-bottom:0;
+  font-size:.84rem;font-weight:600;
+}
+.copy{
+  background:rgba(255,255,255,.08);color:#f8fafc;border:1px solid rgba(255,255,255,.14);
+  border-radius:8px;padding:4px 12px;cursor:pointer;font-size:.8rem;font-weight:600;
+  transition:background .15s,border-color .15s;
+}
+.copy:hover{background:var(--accent);border-color:var(--accent)}
+pre{margin:0;overflow-x:auto;font:13.8px/1.6 'JetBrains Mono',ui-monospace,Consolas,monospace}
+.codehead+pre{
+  background:var(--code);color:var(--codetext);
+  padding:16px;border-radius:0 0 12px 12px;
+  border:1px solid rgba(148,163,184,.14);border-top:0;
+}
+pre.plain{
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;
+  padding:12px 14px;white-space:pre-wrap;font-size:.9rem;
+}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.io{grid-template-columns:1fr}.top{padding:12px 16px}}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;width:120px;color:var(--accent)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{
+  padding:10px 18px;border-radius:12px;border:1px solid var(--border);
+  background:var(--card);backdrop-filter:blur(10px);
+  color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem;
+  box-shadow:var(--shadow);
+  transition:transform .15s,border-color .2s,color .2s,box-shadow .2s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.k{color:#c084fc;font-weight:600}.t{color:#38bdf8}.s{color:#4ade80}.c{color:#64748b;font-style:italic}.n{color:#fb7185}.p{color:#fbbf24}
+
+
+/* Single-file SPA view & modal/detail controls */
+.view-hidden{display:none!important}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.nav-pill{
+  background:var(--card-solid);border:1px solid var(--border);color:var(--text);
+  border-radius:10px;padding:6px 12px;cursor:pointer;font-size:.88rem;font-weight:600;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  transition:border-color .2s,color .2s,transform .15s;
+}
+.nav-pill:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.exp-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exp-arrow{color:var(--muted);font-size:1rem;transition:transform .2s,color .2s}
+.exp:hover .exp-arrow{transform:translateX(3px);color:var(--accent)}
+.count-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:0 0 16px;color:var(--muted);font-size:.88rem;
+}
+.detail-header{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  margin-bottom:14px;
+}
+.crumb-btn{
+  background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;
+  cursor:pointer;text-decoration:none;
+}
+.crumb-btn:hover{text-decoration:underline}
+.btn{cursor:pointer;font-family:inherit}
+
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#home" id="brand-home">DAA Lab</a>
+    <div class="topbar-actions">
+      <a class="nav-pill view-hidden" href="#home" id="back-top-btn">☰ All Experiments</a>
+      <button id="theme" aria-label="Toggle theme" title="Toggle light/dark theme">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HOME GRID VIEW -->
+    <div id="home-view">
+      <section class="hero">
+        <h1>Design &amp; Analysis of Algorithms</h1>
+        <p>Complete 14-experiment DAA Lab guide with aim, complexity bounds, recurrence relations, 5-step algorithms, GCC-tested C programs, and sample outputs.</p>
+        <input id="q" type="search" placeholder="Search experiments by name, complexity, or topic…" autocomplete="off">
+      </section>
+      <div class="count-bar">
+        <span id="exp-count">Showing all 14 experiments</span>
+        <span>Single-file GitHub Pages Ready</span>
+      </div>
+      <div class="grid" id="grid">
+<a class="exp" href="#exp-1" data-exp="1">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">1</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Linear Search</h3>
+    <p>To search for a key in an array by checking each element one by one, and count the comparisons …</p>
+  </div>
+  <small>O(n) avg</small>
+</a>
+<a class="exp" href="#exp-2" data-exp="2">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">2</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Binary Search</h3>
+    <p>To search for a key in a sorted array by repeatedly halving the search range, and count the com…</p>
+  </div>
+  <small>O(log n) avg</small>
+</a>
+<a class="exp" href="#exp-3" data-exp="3">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">3</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Bubble Sort</h3>
+    <p>To sort an array in ascending order by repeatedly swapping adjacent elements that are out of or…</p>
+  </div>
+  <small>O(n²) avg</small>
+</a>
+<a class="exp" href="#exp-4" data-exp="4">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">4</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Insertion Sort</h3>
+    <p>To sort an array by inserting each element into its correct place within the already sorted lef…</p>
+  </div>
+  <small>O(n²) avg</small>
+</a>
+<a class="exp" href="#exp-5" data-exp="5">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">5</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Factorial (Recursion Analysis)</h3>
+    <p>To compute factorial recursively and count the total recursive calls and the maximum recursion …</p>
+  </div>
+  <small>O(n) avg</small>
+</a>
+<a class="exp" href="#exp-6" data-exp="6">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">6</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Fibonacci (Recursion Tree)</h3>
+    <p>To compute Fibonacci numbers recursively and count the total calls and leaf nodes of the recurs…</p>
+  </div>
+  <small>O(2^n) avg</small>
+</a>
+<a class="exp" href="#exp-7" data-exp="7">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">7</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Merge Sort</h3>
+    <p>To sort an array using divide and conquer by splitting it in halves, sorting each half and merg…</p>
+  </div>
+  <small>O(n log n) avg</small>
+</a>
+<a class="exp" href="#exp-8" data-exp="8">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">8</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Finding Min and Max (Divide &amp; Conquer)</h3>
+    <p>To find the maximum and minimum elements of an array using divide and conquer.…</p>
+  </div>
+  <small>O(n) avg</small>
+</a>
+<a class="exp" href="#exp-9" data-exp="9">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">9</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Quick Sort</h3>
+    <p>To sort an array using divide and conquer by partitioning around a pivot and sorting both sides…</p>
+  </div>
+  <small>O(n log n) avg</small>
+</a>
+<a class="exp" href="#exp-10" data-exp="10">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">10</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Convex Hull Problem</h3>
+    <p>To find the smallest convex polygon enclosing all given 2D points using Gift Wrapping (Jarvis March).</p>
+  </div>
+  <small>O(nh) avg</small>
+</a>
+<a class="exp" href="#exp-11" data-exp="11">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">11</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Multiplication of Large Integers</h3>
+    <p>To multiply two large integers using Divide and Conquer (Karatsuba algorithm) with 3 recursive calls.</p>
+  </div>
+  <small>O(n^1.585)</small>
+</a>
+<a class="exp" href="#exp-12" data-exp="12">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">12</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Closest Pair of Points in a 2D Plane</h3>
+    <p>To find the minimum Euclidean distance between two points in a 2D plane using Divide and Conquer.</p>
+  </div>
+  <small>O(n log n) avg</small>
+</a>
+<a class="exp" href="#exp-13" data-exp="13">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">13</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Fractional Knapsack Problem</h3>
+    <p>To maximize total profit in a capacity-constrained knapsack using a Greedy value-to-weight ratio approach.</p>
+  </div>
+  <small>O(n log n) avg</small>
+</a>
+<a class="exp" href="#exp-14" data-exp="14">
+  <div>
+    <div class="exp-meta-row">
+      <span class="num">14</span>
+      <span class="exp-arrow">→</span>
+    </div>
+    <h3>Job Sequencing &amp; Activity Selection</h3>
+    <p>To schedule jobs within deadlines for maximum profit and select maximum non-overlapping activities greedily.</p>
+  </div>
+  <small>O(n log n) / O(n²)</small>
+</a>
+      </div>
+    </div>
+
+    <!-- EXPERIMENT DETAIL VIEWS -->
+    <div id="detail-container">
+<article class="exp-view view-hidden" id="exp-1" data-exp-view="1">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 1</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(n) avg</span>
+  </div>
+  <h1><span class="num">1</span> Linear Search</h1>
+<section class="card "><h2>Aim</h2><p>To search for a key in an array by checking each element one by one, and count the comparisons made.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(1) – key is at the first position</td></tr><tr><td>Average</td><td>O(n) – about n/2 comparisons</td></tr><tr><td>Worst</td><td>O(n) – key is last or absent</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(1) – only a few variables</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>No recurrence (iterative). T(n) = n comparisons in the worst case.</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Start from index 0 of the array.</li><li>Compare the current element with the key and increment the count.</li><li>If they are equal, print the index and stop.</li><li>Otherwise move to the next element.</li><li>If the end is reached, the key is not present.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q1.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+int main(){
+    int array[]={1,2,3,4,5};
+    int n=sizeof(array)/sizeof(array[0]);
+    int key=5;
+    int count=0;
+    for(int i=0;i&lt;n;i++){
+        count++;
+        if(array[i]==key){
+            printf(&quot;element found at index %d&quot;,i);
+            printf(&quot; and the element is %d\n&quot;,key);
+            printf(&quot;%d&quot;,count);
+            return 0;
+
+          count++;
+        }
+    }
+
+}
+</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">array = {1,2,3,4,5}, key = 5</pre></div><div><h3>Sample Output</h3><pre class="plain">element found at index 4 and the element is 5
+5</pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+int lsearch(int a[],int n,int k){
+    for(int i=0;i&lt;n;i++) if(a[i]==k) return i;
+    return -1;
+}
+int main(){
+    int a[]={1,2,3,4,5};
+    printf(&quot;index = %d\n&quot;,lsearch(a,5,5));
+}</code></pre><h3>Output</h3><pre class="plain">index = 4</pre></section>
+  <div class="pager">
+    <span></span>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-2">Next (Binary Search) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-2" data-exp-view="2">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 2</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(log n) avg</span>
+  </div>
+  <h1><span class="num">2</span> Binary Search</h1>
+<section class="card "><h2>Aim</h2><p>To search for a key in a sorted array by repeatedly halving the search range, and count the comparisons.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(1) – key is at the middle</td></tr><tr><td>Average</td><td>O(log n)</td></tr><tr><td>Worst</td><td>O(log n) – key at the end or absent</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(1) iterative</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>T(n) = T(n/2) + 1, T(1) = 1  ⇒  T(n) = O(log n)</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Set min = 0 and max = n-1 on the sorted array.</li><li>Find mid = (min+max)/2 and count the comparison.</li><li>If array[mid] equals the key, print the index and stop.</li><li>If array[mid] is greater than the key, search left: max = mid-1.</li><li>Otherwise search right: min = mid+1; repeat while min &lt;= max.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q2.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+
+int main(){
+    int array[]={1,4,6,7,8};
+    int n=sizeof(array)/sizeof(array[0]);
+    int min=0;
+    int max=n-1;
+    int key=6;
+    int count=0;
+
+    while(min&lt;=max){
+        int mid=(min+max)/2;
+        count++;
+      
+
+        if(array[mid]==key){
+            printf(&quot;element found at index mid=%d\n and the element is %d &quot;,mid,array[mid]);
+              printf(&quot; no of comparision= %d &quot;,count);
+            return 0;
+        }else if(array[mid]&gt;key){
+             max=mid-1;
+        }else{
+            min=mid+1;
+        }
+
+    }
+    
+}
+</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">array = {1,4,6,7,8}, key = 6</pre></div><div><h3>Sample Output</h3><pre class="plain">element found at index mid=2
+ and the element is 6  no of comparision= 1</pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+int bsearch2(int a[],int n,int k){
+    int l=0,h=n-1;
+    while(l&lt;=h){
+        int m=(l+h)/2;
+        if(a[m]==k) return m;
+        a[m]&gt;k ? (h=m-1) : (l=m+1);
+    }
+    return -1;
+}
+int main(){
+    int a[]={1,4,6,7,8};
+    printf(&quot;index = %d\n&quot;,bsearch2(a,5,6));
+}</code></pre><h3>Output</h3><pre class="plain">index = 2</pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-1">← Prev (Linear Search)</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-3">Next (Bubble Sort) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-3" data-exp-view="3">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 3</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(n²) avg</span>
+  </div>
+  <h1><span class="num">3</span> Bubble Sort</h1>
+<section class="card "><h2>Aim</h2><p>To sort an array in ascending order by repeatedly swapping adjacent elements that are out of order.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(n²) as written (O(n) only with an early-exit flag)</td></tr><tr><td>Average</td><td>O(n²)</td></tr><tr><td>Worst</td><td>O(n²) – reverse sorted</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(1) – in-place</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>No recurrence (iterative). T(n) = (n-1) + (n-2) + … + 1 = n(n-1)/2 = O(n²)</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Repeat the outer pass i from 0 to n-2.</li><li>In each pass compare adjacent elements a[j] and a[j+1].</li><li>If a[j] &gt; a[j+1], swap them.</li><li>After each pass the largest remaining element settles at the end.</li><li>After n-1 passes the array is sorted.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q3.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+int main(){
+    int array[]={4,3,1,6,7};
+    int n=sizeof(array)/sizeof(array[0]);
+    for(int i=0;i&lt;n-1;i++){
+       for(int j=0;j&lt;n-i-1;j++){
+              if(array[j]&gt;array[j+1]){
+                int temp=array[j];
+                array[j]=array[j+1];
+                array[j+1]=temp;
+              }
+       }
+    }
+    printf(&quot;Bubble sort output:&quot;);   
+    for(int i=0;i&lt;n;i++){
+        printf(&quot;%d &quot;,array[i]);
+    }
+}
+</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">array = {4,3,1,6,7}</pre></div><div><h3>Sample Output</h3><pre class="plain">Bubble sort output:1 3 4 6 7 </pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+void bubble(int a[],int n){
+    for(int i=0;i&lt;n-1;i++)
+        for(int j=0;j&lt;n-i-1;j++)
+            if(a[j]&gt;a[j+1]){int t=a[j];a[j]=a[j+1];a[j+1]=t;}
+}
+int main(){
+    int a[]={4,3,1,6,7},n=5;
+    bubble(a,n);
+    for(int i=0;i&lt;n;i++) printf(&quot;%d &quot;,a[i]);
+}</code></pre><h3>Output</h3><pre class="plain">1 3 4 6 7 </pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-2">← Prev (Binary Search)</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-4">Next (Insertion Sort) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-4" data-exp-view="4">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 4</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(n²) avg</span>
+  </div>
+  <h1><span class="num">4</span> Insertion Sort</h1>
+<section class="card "><h2>Aim</h2><p>To sort an array by inserting each element into its correct place within the already sorted left part.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(n) – already sorted</td></tr><tr><td>Average</td><td>O(n²)</td></tr><tr><td>Worst</td><td>O(n²) – reverse sorted</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(1) – in-place</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>No recurrence (iterative). Worst case T(n) = 1 + 2 + … + (n-1) = O(n²)</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Treat a[0] as the sorted part; start i from 1.</li><li>Store key = a[i] and set j = i-1.</li><li>While j &gt;= 0 and a[j] &gt; key, shift a[j] one place right.</li><li>Place the key at a[j+1].</li><li>Repeat for all i up to n-1.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q4.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+int main(){
+  
+    int array[]={4,3,1,6,7};
+    int n=sizeof(array)/sizeof(array[0]);
+
+    for(int i=1;i&lt;n;i++){
+        int key=array[i];
+        int j=i-1;
+
+        while(j&gt;=0 &amp;&amp; array[j]&gt;key){
+            array[j+1]=array[j];
+            j--;
+            
+        }
+        array[j+1]=key;
+    }
+for(int i=0;i&lt;n;i++){
+    printf(&quot;%d &quot;,array[i]);
+}
+
+}
+</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">array = {4,3,1,6,7}</pre></div><div><h3>Sample Output</h3><pre class="plain">1 3 4 6 7 </pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+void insertion(int a[],int n){
+    for(int i=1;i&lt;n;i++){
+        int k=a[i],j=i-1;
+        while(j&gt;=0 &amp;&amp; a[j]&gt;k){ a[j+1]=a[j]; j--; }
+        a[j+1]=k;
+    }
+}
+int main(){
+    int a[]={4,3,1,6,7},n=5;
+    insertion(a,n);
+    for(int i=0;i&lt;n;i++) printf(&quot;%d &quot;,a[i]);
+}</code></pre><h3>Output</h3><pre class="plain">1 3 4 6 7 </pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-3">← Prev (Bubble Sort)</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-5">Next (Factorial (Recursion Analysis)) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-5" data-exp-view="5">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 5</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(n) avg</span>
+  </div>
+  <h1><span class="num">5</span> Factorial (Recursion Analysis)</h1>
+<section class="card "><h2>Aim</h2><p>To compute factorial recursively and count the total recursive calls and the maximum recursion depth for different n.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(n) – one call per level</td></tr><tr><td>Average</td><td>O(n)</td></tr><tr><td>Worst</td><td>O(n)</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(n) – recursion stack of depth n+1</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>T(n) = T(n-1) + 1, T(0) = 1  ⇒  T(n) = n + 1 = O(n)</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Call factorial(n, depth) and increment total_calls.</li><li>Update max_depth if the current depth is larger.</li><li>If n == 0, return 1 (base case).</li><li>Otherwise return n * factorial(n-1, depth+1).</li><li>Print n, total calls and max depth for each input.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q5.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+
+int total_calls=0;
+int max_depth=0;
+
+int factriol(int n, int depth){
+    total_calls++;
+    if(depth&gt;=max_depth){
+        max_depth=depth;
+    }
+    if(n==0){
+        return 1;
+    }
+    return n*factriol(n-1,depth+1);
+}
+
+int main(){
+    int arr[]={5,10,23,123,3451,1232};
+    int size=sizeof(arr)/sizeof(arr[0]);
+    printf(&quot;n\ttotalcalls\tMax depth\n&quot;);
+    for(int i=0;i&lt;size;i++){
+        int n=arr[i];
+        total_calls=0;
+        max_depth=0;
+
+        factriol(n,1);
+
+        printf(&quot;%d\t%d\t\t%d\n&quot;,n,total_calls,max_depth);
+    }
+}
+</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">n = {5, 10, 23, 123, 3451, 1232}</pre></div><div><h3>Sample Output</h3><pre class="plain">n	totalcalls	Max depth
+5	6		6
+10	11		11
+23	24		24
+123	124		124
+3451	3452		3452
+1232	1233		1233</pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+long long fact(int n){ return n ? n*fact(n-1) : 1; }
+int main(){
+    printf(&quot;5! = %lld\n&quot;,fact(5));
+}</code></pre><h3>Output</h3><pre class="plain">5! = 120</pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-4">← Prev (Insertion Sort)</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-6">Next (Fibonacci (Recursion Tree)) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-6" data-exp-view="6">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 6</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(2^n) avg</span>
+  </div>
+  <h1><span class="num">6</span> Fibonacci (Recursion Tree)</h1>
+<section class="card "><h2>Aim</h2><p>To compute Fibonacci numbers recursively and count the total calls and leaf nodes of the recursion tree.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(2^n) – no memoisation, tight bound Θ(φⁿ)</td></tr><tr><td>Average</td><td>O(2^n)</td></tr><tr><td>Worst</td><td>O(2^n)</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(n) – maximum recursion depth</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>T(n) = T(n-1) + T(n-2) + 1, T(0) = T(1) = 1  ⇒  T(n) = O(2^n)</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Call fib(n) and increment total_calls.</li><li>If n &lt;= 1, increment leaf_nodes and return n.</li><li>Otherwise return fib(n-1) + fib(n-2).</li><li>Measure the elapsed time with clock(); stop if it exceeds 5 seconds.</li><li>Print n, total calls and leaf nodes for each input.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q6.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+#include&lt;time.h&gt;
+
+int total_calls=0;
+int leaf_nodes=0;
+
+int fabonaci(int n){
+    total_calls++;
+    if(n&lt;=1){
+        leaf_nodes++;
+        return n;
+    }
+    return fabonaci(n-1)+fabonaci(n-2);
+}
+
+int main(){
+
+    int arr[]={3,5,6,8,5,2};
+    int size=sizeof(arr)/sizeof(arr[0]);
+
+    printf(&quot;n\ttotal calls\tleaf nodes\n&quot;);
+
+    for(int i=0;i&lt;size;i++){
+        int n=arr[i];
+
+        total_calls=0;
+        leaf_nodes=0;
+        
+        clock_t start=clock();
+        int result=fabonaci(n);
+        clock_t end=clock();
+
+        double elapsed=(double)(end-start)/CLOCKS_PER_SEC;
+
+        if(elapsed&gt;5.0){
+            printf(&quot;n=%d stoped over (5 seconds)&quot;,n);
+            break;
+        }
+        printf(&quot;%d\t%d\t\t%d\n&quot;,n,total_calls,leaf_nodes);
+    }
+}
+</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">n = {3, 5, 6, 8, 5, 2}</pre></div><div><h3>Sample Output</h3><pre class="plain">n	total calls	leaf nodes
+3	5		3
+5	15		8
+6	25		13
+8	67		34
+5	15		8
+2	3		2</pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+int fib(int n){ return n&lt;2 ? n : fib(n-1)+fib(n-2); }
+int main(){
+    printf(&quot;fib(8) = %d\n&quot;,fib(8));
+}</code></pre><h3>Output</h3><pre class="plain">fib(8) = 21</pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-5">← Prev (Factorial (Recursion Analysis))</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-7">Next (Merge Sort) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-7" data-exp-view="7">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 7</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(n log n) avg</span>
+  </div>
+  <h1><span class="num">7</span> Merge Sort</h1>
+<section class="card "><h2>Aim</h2><p>To sort an array using divide and conquer by splitting it in halves, sorting each half and merging them.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(n log n)</td></tr><tr><td>Average</td><td>O(n log n)</td></tr><tr><td>Worst</td><td>O(n log n)</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(n) – temporary array for merging (plus O(log n) stack)</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>T(n) = 2T(n/2) + n, T(1) = 1  ⇒  T(n) = O(n log n)  (Master theorem, case 2)</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>If l &lt; r, find the middle m = (l+r)/2.</li><li>Recursively sort the left half a[l..m].</li><li>Recursively sort the right half a[m+1..r].</li><li>Merge the two sorted halves into a temp array using two pointers.</li><li>Copy the temp array back into a[l..r].</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q7.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+
+void merge(int a[],int l,int m,int r){
+
+    int i=l;
+    int j=m+1;
+    int k=l;
+    int temp[100];
+    while(i&lt;=m &amp;&amp; j&lt;=r){
+        if(a[i]&lt;=a[j]){
+           temp[k]=a[i];
+              i++;
+              k++;
+        }else{
+            temp[k]=a[j];
+            k++;
+            j++;
+        }
+    }
+    while(i&lt;=m){
+        temp[k]=a[i];
+        i++;
+        k++;
+    }
+    while(j&lt;=r){
+        temp[k]=a[j];
+        k++;
+        j++;
+    }
+
+    for(int i=l;i&lt;=r;i++){
+        a[i]=temp[i];
+    }
+
+
+}
+
+void mergesort(int a[],int l, int r){
+   if(l&lt;r){    
+    int m=(l+r)/2;
+
+    mergesort(a,l,m);
+    mergesort(a,m+1,r);
+    merge(a,l,m,r);
+
+   }
+    
+}
+
+int main(){
+    int a[]={5,3,8,2,1};
+    int n=sizeof(a)/sizeof(a[0]);
+
+    printf(&quot;mergesort: &quot;);
+    mergesort(a,0,n-1);
+    for(int i=0;i&lt;n;i++){
+        printf(&quot;%d &quot;,a[i]);
+    }
+}
+</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">array = {5,3,8,2,1}</pre></div><div><h3>Sample Output</h3><pre class="plain">mergesort: 1 2 3 5 8 </pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+void ms(int a[],int l,int r){
+    if(l&gt;=r) return;
+    int m=(l+r)/2,t[100],i=l,j=m+1,k=l;
+    ms(a,l,m); ms(a,m+1,r);
+    while(i&lt;=m &amp;&amp; j&lt;=r) t[k++] = a[i]&lt;=a[j] ? a[i++] : a[j++];
+    while(i&lt;=m) t[k++]=a[i++];
+    while(j&lt;=r) t[k++]=a[j++];
+    for(k=l;k&lt;=r;k++) a[k]=t[k];
+}
+int main(){
+    int a[]={5,3,8,2,1},n=5;
+    ms(a,0,n-1);
+    for(int i=0;i&lt;n;i++) printf(&quot;%d &quot;,a[i]);
+}</code></pre><h3>Output</h3><pre class="plain">1 2 3 5 8 </pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-6">← Prev (Fibonacci (Recursion Tree))</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-8">Next (Finding Min and Max (Divide &amp; Conquer)) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-8" data-exp-view="8">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 8</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(n) avg</span>
+  </div>
+  <h1><span class="num">8</span> Finding Min and Max (Divide &amp; Conquer)</h1>
+<section class="card "><h2>Aim</h2><p>To find the maximum and minimum elements of an array using divide and conquer.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(n)</td></tr><tr><td>Average</td><td>O(n)</td></tr><tr><td>Worst</td><td>O(n) – 2(n-1) comparisons as written</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(log n) – recursion stack</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>T(n) = 2T(n/2) + O(1), T(1) = 2  ⇒  T(n) = O(n)</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Initialise min and max with the first element.</li><li>If low == high, compare that single element with min and max.</li><li>Otherwise find mid = (low+high)/2.</li><li>Recursively process the left half and the right half.</li><li>After all calls, min and max hold the answers.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q8.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+int min,max;
+void minmax(int arr[],int low,int high){
+    int mid;
+    if(low==high){
+        if(arr[low]&lt;min){
+            min=arr[low];
+        }
+        if(arr[low]&gt;max){
+            max=arr[low];
+        }
+        return;
+    }
+    mid=(low+high)/2;
+    minmax(arr,low,mid);
+    minmax(arr,mid+1,high);
+
+}
+int main(){
+    int arr[]={7,2,9,4,1,6};
+    int n=sizeof(arr)/sizeof(arr[0]);
+    min=arr[0];
+    max=arr[0];
+    minmax(arr,0,n-1);
+    printf(&quot;Maximum element = %d\n&quot;,max);
+    printf(&quot;minimum element = %d&quot;,min);
+
+    
+    return 0;
+}
+</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">array = {7,2,9,4,1,6}</pre></div><div><h3>Sample Output</h3><pre class="plain">Maximum element = 9
+minimum element = 1</pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+void mm(int a[],int l,int h,int *mn,int *mx){
+    if(l==h){ *mn=*mx=a[l]; return; }
+    int m=(l+h)/2,mn1,mx1,mn2,mx2;
+    mm(a,l,m,&amp;mn1,&amp;mx1); mm(a,m+1,h,&amp;mn2,&amp;mx2);
+    *mn = mn1&lt;mn2 ? mn1 : mn2;
+    *mx = mx1&gt;mx2 ? mx1 : mx2;
+}
+int main(){
+    int a[]={7,2,9,4,1,6},mn,mx;
+    mm(a,0,5,&amp;mn,&amp;mx);
+    printf(&quot;Maximum element = %d\nminimum element = %d&quot;,mx,mn);
+}</code></pre><h3>Output</h3><pre class="plain">Maximum element = 9
+minimum element = 1</pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-7">← Prev (Merge Sort)</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-9">Next (Quick Sort) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-9" data-exp-view="9">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 9</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(n log n) avg</span>
+  </div>
+  <h1><span class="num">9</span> Quick Sort</h1>
+<section class="card "><h2>Aim</h2><p>To sort an array using divide and conquer by partitioning around a pivot and sorting both sides recursively.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(n log n) – balanced partitions</td></tr><tr><td>Average</td><td>O(n log n)</td></tr><tr><td>Worst</td><td>O(n²) – already sorted / all equal with last pivot</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(log n) average stack, O(n) worst case</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>Best/Average: T(n) = 2T(n/2) + n ⇒ O(n log n).  Worst: T(n) = T(n-1) + n ⇒ O(n²)</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Choose the last element as the pivot.</li><li>Partition: move all elements smaller than the pivot to its left.</li><li>Place the pivot at its final position p.</li><li>Recursively quick sort the left part (low..p-1).</li><li>Recursively quick sort the right part (p+1..high).</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q9.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+int partition(int arr[],int low,int high){
+    int pivot=arr[high];
+    int i=low-1;
+    for(int j=low;j&lt;high;j++){
+
+        if(arr[j]&lt;pivot){
+            i++;
+            int temp=arr[i];
+            arr[i]=arr[j];
+            arr[j]=temp;
+
+        }
+
+    }
+    int temp=arr[i+1];
+    arr[i+1]=arr[high];
+    arr[high]=temp;
+    return i+1;
+}
+
+void quicksort(int arr[],int low,int high){
+    if(low&lt;high){
+        int p = partition(arr,low,high);
+        quicksort(arr,low,p-1);
+        quicksort(arr,p+1,high);
+    }
+}
+
+int main(){
+    int arr[]={3,4,6,3,2,1};
+    int n= sizeof(arr)/sizeof(arr[0]);
+    
+    quicksort(arr,0,n-1);
+    printf(&quot;quicksort: &quot;);
+    for(int i=0;i&lt;n;i++){
+        printf(&quot;%d &quot;,arr[i]);
+    }
+}
+</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">array = {3,4,6,3,2,1}</pre></div><div><h3>Sample Output</h3><pre class="plain">quicksort: 1 2 3 3 4 6 </pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include&lt;stdio.h&gt;
+void qs(int a[],int l,int h){
+    if(l&gt;=h) return;
+    int p=a[h],i=l-1,t;
+    for(int j=l;j&lt;h;j++) if(a[j]&lt;p){ i++; t=a[i]; a[i]=a[j]; a[j]=t; }
+    t=a[i+1]; a[i+1]=a[h]; a[h]=t;
+    qs(a,l,i); qs(a,i+2,h);
+}
+int main(){
+    int a[]={3,4,6,3,2,1},n=6;
+    qs(a,0,n-1);
+    for(int i=0;i&lt;n;i++) printf(&quot;%d &quot;,a[i]);
+}</code></pre><h3>Output</h3><pre class="plain">1 2 3 3 4 6 </pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-8">← Prev (Finding Min and Max (Divide &amp; Conquer))</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-10">Next (Convex Hull Problem) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-10" data-exp-view="10">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 10</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(nh) avg</span>
+  </div>
+  <h1><span class="num">10</span> Convex Hull Problem</h1>
+<section class="card "><h2>Aim</h2><p>To find the convex hull (smallest enclosing convex polygon) of a set of 2D points using the Jarvis March (Gift Wrapping) algorithm.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(nh) – h = 3 hull vertices (O(n))</td></tr><tr><td>Average</td><td>O(nh) – where h is the number of hull vertices</td></tr><tr><td>Worst</td><td>O(n²) – when all n points lie on the convex hull (h = n)</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(h) – array to store hull vertex indices (O(n) worst case)</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>No recurrence (iterative Jarvis March). T(n, h) = n · h orientation checks = O(nh), worst case O(n²).</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Find the leftmost point (minimum x-coordinate) and set it as the starting hull vertex.</li><li>From the current hull point p, pick a candidate next point q.</li><li>Check all points r; if orientation(p, r, q) is counterclockwise, update q = r.</li><li>Add q to the hull and set p = q.</li><li>Repeat until returning to the starting leftmost point.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q10.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+
+typedef struct { int x, y; } Point;
+
+int orient(Point p, Point q, Point r) {
+    return (q.y - p.y) * (r.x - q.x) - (q.x - p.x) * (r.y - q.y);
+}
+
+int main() {
+    Point pts[] = {{0, 3}, {2, 2}, {1, 1}, {2, 1}, {3, 0}, {0, 0}, {3, 3}};
+    int n = sizeof(pts) / sizeof(pts[0]), hull[20], k = 0, l = 0;
+
+    for (int i = 1; i &lt; n; i++)
+        if (pts[i].x &lt; pts[l].x) l = i;
+
+    int p = l;
+    do {
+        hull[k++] = p;
+        int q = (p + 1) % n;
+        for (int i = 0; i &lt; n; i++)
+            if (orient(pts[p], pts[i], pts[q]) &lt; 0) q = i;
+        p = q;
+    } while (p != l);
+
+    printf(&quot;Convex Hull vertices:\n&quot;);
+    for (int i = 0; i &lt; k; i++)
+        printf(&quot;(%d, %d) &quot;, pts[hull[i]].x, pts[hull[i]].y);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">points = {(0,3), (2,2), (1,1), (2,1), (3,0), (0,0), (3,3)}</pre></div><div><h3>Sample Output</h3><pre class="plain">Convex Hull vertices:
+(0, 3) (0, 0) (3, 0) (3, 3)</pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+int main() {
+    int x[] = {0, 2, 1, 2, 3, 0, 3}, y[] = {3, 2, 1, 1, 0, 0, 3}, n = 7, l = 0;
+    for (int i = 1; i &lt; n; i++) if (x[i] &lt; x[l]) l = i;
+    int p = l;
+    do {
+        printf(&quot;(%d,%d) &quot;, x[p], y[p]);
+        int q = (p + 1) % n;
+        for (int i = 0; i &lt; n; i++)
+            if ((y[i] - y[p]) * (x[q] - x[i]) - (x[i] - x[p]) * (y[q] - y[i]) &lt; 0) q = i;
+        p = q;
+    } while (p != l);
+    return 0;
+}</code></pre><h3>Output</h3><pre class="plain">(0,3) (0,0) (3,0) (3,3)</pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-9">← Prev (Quick Sort)</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-11">Next (Multiplication of Large Integers) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-11" data-exp-view="11">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 11</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(n^1.585)</span>
+  </div>
+  <h1><span class="num">11</span> Multiplication of Large Integers</h1>
+<section class="card "><h2>Aim</h2><p>To multiply two large integers efficiently using Karatsuba&#x27;s Divide and Conquer algorithm by reducing four sub-multiplications to three.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(1) – single-digit inputs</td></tr><tr><td>Average</td><td>O(n^log₂3) ≈ O(n^1.585)</td></tr><tr><td>Worst</td><td>O(n^log₂3) ≈ O(n^1.585) – for n-digit integers</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(log n) – recursion call stack depth</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>T(n) = 3T(n/2) + O(n) ⇒ by Master Theorem (Case 1), T(n) = O(n^log₂3) ≈ O(n^1.585).</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>If both numbers are single-digit (&lt; 10), return their direct product x * y.</li><li>Find the maximum digit length n and split half m = n / 2 with base p = 10^m.</li><li>Split x = a·10^m + b and y = c·10^m + d using division and modulo.</li><li>Recursively compute z0 = karatsuba(b, d), z2 = karatsuba(a, c), and z1 = karatsuba(a + b, c + d) - z2 - z0.</li><li>Combine and return z2 · 10^(2m) + z1 · 10^m + z0.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q11.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+
+long long power10(int m) {
+    long long p = 1;
+    while (m--) p *= 10;
+    return p;
+}
+
+int digits(long long n) {
+    int d = 0;
+    do { d++; n /= 10; } while (n &gt; 0);
+    return d;
+}
+
+long long karatsuba(long long x, long long y) {
+    if (x &lt; 10 || y &lt; 10) return x * y;
+    int n = digits(x) &gt; digits(y) ? digits(x) : digits(y);
+    int m = n / 2;
+    long long p = power10(m);
+
+    long long a = x / p, b = x % p;
+    long long c = y / p, d = y % p;
+
+    long long z0 = karatsuba(b, d);
+    long long z2 = karatsuba(a, c);
+    long long z1 = karatsuba(a + b, c + d) - z2 - z0;
+
+    return z2 * p * p + z1 * p + z0;
+}
+
+int main() {
+    long long x = 123456, y = 654321;
+    printf(&quot;Product of %lld and %lld = %lld\n&quot;, x, y, karatsuba(x, y));
+    return 0;
+}</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">x = 123456, y = 654321</pre></div><div><h3>Sample Output</h3><pre class="plain">Product of 123456 and 654321 = 80779853376</pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+long long mul(long long x, long long y) {
+    if (x &lt; 10 || y &lt; 10) return x * y;
+    long long p = 1, t = x &gt; y ? x : y;
+    while (t &gt;= 10) { p *= 10; t /= 100; }
+    long long a = x / p, b = x % p, c = y / p, d = y % p;
+    long long z0 = mul(b, d), z2 = mul(a, c), z1 = mul(a + b, c + d) - z2 - z0;
+    return z2 * p * p + z1 * p + z0;
+}
+int main() {
+    printf(&quot;%lld\n&quot;, mul(123456, 654321));
+    return 0;
+}</code></pre><h3>Output</h3><pre class="plain">80779853376</pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-10">← Prev (Convex Hull Problem)</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-12">Next (Closest Pair of Points in a 2D Plane) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-12" data-exp-view="12">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 12</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(n log n) avg</span>
+  </div>
+  <h1><span class="num">12</span> Closest Pair of Points in a 2D Plane</h1>
+<section class="card "><h2>Aim</h2><p>To find the closest pair of points and their minimum Euclidean distance in a 2D plane using Divide and Conquer.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(n log n)</td></tr><tr><td>Average</td><td>O(n log n)</td></tr><tr><td>Worst</td><td>O(n log² n) with strip sort (O(n log n) with pre-sorted Y)</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(n) – auxiliary strip array and O(log n) recursion stack</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>T(n) = 2T(n/2) + O(n) ⇒ O(n log n) (with strip re-sorting: T(n) = 2T(n/2) + O(n log n) ⇒ O(n log² n)).</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Sort all n points in ascending order of their x-coordinates.</li><li>For subarrays with n &lt;= 3, compute pairwise distances directly and return the minimum.</li><li>Divide the points at mid = n / 2 and recursively find d = min(closest(left), closest(right)).</li><li>Collect points within horizontal distance d of the dividing line x = pts[mid].x and sort by y.</li><li>Check at most 7 subsequent points in the strip to update d and return the minimum distance.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q12.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+
+typedef struct { double x, y; } Pt;
+
+int cmpX(const void *a, const void *b) {
+    double d = ((Pt*)a)-&gt;x - ((Pt*)b)-&gt;x;
+    return (d &gt; 0) - (d &lt; 0);
+}
+
+int cmpY(const void *a, const void *b) {
+    double d = ((Pt*)a)-&gt;y - ((Pt*)b)-&gt;y;
+    return (d &gt; 0) - (d &lt; 0);
+}
+
+double dist(Pt a, Pt b) {
+    return hypot(a.x - b.x, a.y - b.y);
+}
+
+double closest(Pt p[], int n) {
+    if (n &lt;= 3) {
+        double m = 1e18;
+        for (int i = 0; i &lt; n; i++)
+            for (int j = i + 1; j &lt; n; j++)
+                if (dist(p[i], p[j]) &lt; m) m = dist(p[i], p[j]);
+        return m;
+    }
+    int mid = n / 2;
+    double dl = closest(p, mid), dr = closest(p + mid, n - mid);
+    double d = dl &lt; dr ? dl : dr;
+
+    Pt strip[100];
+    int k = 0;
+    for (int i = 0; i &lt; n; i++)
+        if (fabs(p[i].x - p[mid].x) &lt; d) strip[k++] = p[i];
+
+    qsort(strip, k, sizeof(Pt), cmpY);
+    for (int i = 0; i &lt; k; i++)
+        for (int j = i + 1; j &lt; k &amp;&amp; (strip[j].y - strip[i].y) &lt; d; j++)
+            if (dist(strip[i], strip[j]) &lt; d) d = dist(strip[i], strip[j]);
+    return d;
+}
+
+int main() {
+    Pt p[] = {{2, 3}, {12, 30}, {40, 50}, {5, 1}, {12, 10}, {3, 4}};
+    int n = sizeof(p) / sizeof(p[0]);
+    qsort(p, n, sizeof(Pt), cmpX);
+    printf(&quot;Minimum distance = %.4f\n&quot;, closest(p, n));
+    return 0;
+}</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">points = {(2,3), (12,30), (40,50), (5,1), (12,10), (3,4)}</pre></div><div><h3>Sample Output</h3><pre class="plain">Minimum distance = 1.4142</pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main() {
+    double x[] = {2, 12, 40, 5, 12, 3}, y[] = {3, 30, 50, 1, 10, 4}, d = 1e18;
+    int n = 6, a = 0, b = 1;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = i + 1; j &lt; n; j++) {
+            double c = hypot(x[i] - x[j], y[i] - y[j]);
+            if (c &lt; d) { d = c; a = i; b = j; }
+        }
+    printf(&quot;Closest: (%.0f,%.0f) &amp; (%.0f,%.0f), dist = %.4f\n&quot;, x[a], y[a], x[b], y[b], d);
+    return 0;
+}</code></pre><h3>Output</h3><pre class="plain">Closest: (2,3) &amp; (3,4), dist = 1.4142</pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-11">← Prev (Multiplication of Large Integers)</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-13">Next (Fractional Knapsack Problem) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-13" data-exp-view="13">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 13</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(n log n) avg</span>
+  </div>
+  <h1><span class="num">13</span> Fractional Knapsack Problem</h1>
+<section class="card "><h2>Aim</h2><p>To solve the Fractional Knapsack problem using the Greedy algorithm by selecting items in descending order of profit-to-weight ratio.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(n log n) – sorting by ratio (O(n²) with simple swap sort)</td></tr><tr><td>Average</td><td>O(n log n)</td></tr><tr><td>Worst</td><td>O(n log n)</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(1) – in-place greedy selection</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>No recurrence (iterative Greedy). T(n) = O(n log n) for sorting + O(n) greedy scan = O(n log n).</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Compute the value-to-weight ratio (profit[i] / weight[i]) for each item.</li><li>Sort all items in descending order of their value-to-weight ratio.</li><li>Iterate through the sorted items: if weight[i] &lt;= remaining capacity, take the whole item.</li><li>Otherwise, take the fraction (remaining capacity / weight[i]) of the item and fill the knapsack.</li><li>Accumulate and print the maximum achievable profit.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q13.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+
+int main() {
+    double w[] = {10, 20, 30}, p[] = {60, 100, 120}, cap = 50, profit = 0;
+    int n = 3;
+
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int j = i + 1; j &lt; n; j++) {
+            if (p[j] / w[j] &gt; p[i] / w[i]) {
+                double tw = w[i]; w[i] = w[j]; w[j] = tw;
+                double tp = p[i]; p[i] = p[j]; p[j] = tp;
+            }
+        }
+    }
+
+    for (int i = 0; i &lt; n &amp;&amp; cap &gt; 0; i++) {
+        if (w[i] &lt;= cap) {
+            profit += p[i];
+            cap -= w[i];
+        } else {
+            profit += p[i] * (cap / w[i]);
+            cap = 0;
+        }
+    }
+
+    printf(&quot;Maximum profit = %.2f\n&quot;, profit);
+    return 0;
+}</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">weights = {10, 20, 30}, profits = {60, 100, 120}, capacity = 50</pre></div><div><h3>Sample Output</h3><pre class="plain">Maximum profit = 240.00</pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+int main() {
+    double w[] = {10, 20, 30}, p[] = {60, 100, 120}, cap = 50, ans = 0;
+    for (int i = 0; i &lt; 3; i++)
+        for (int j = i + 1; j &lt; 3; j++)
+            if (p[j] / w[j] &gt; p[i] / w[i]) {
+                double t = w[i]; w[i] = w[j]; w[j] = t;
+                t = p[i]; p[i] = p[j]; p[j] = t;
+            }
+    for (int i = 0; i &lt; 3 &amp;&amp; cap &gt; 0; i++) {
+        double take = w[i] &lt; cap ? w[i] : cap;
+        ans += take * (p[i] / w[i]);
+        cap -= take;
+    }
+    printf(&quot;Max Profit = %.2f\n&quot;, ans);
+    return 0;
+}</code></pre><h3>Output</h3><pre class="plain">Max Profit = 240.00</pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-12">← Prev (Closest Pair of Points in a 2D Plane)</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <a class="btn" href="#exp-14">Next (Job Sequencing &amp; Activity Selection) →</a>
+  </div>
+</article>
+<article class="exp-view view-hidden" id="exp-14" data-exp-view="14">
+  <div class="detail-header">
+    <p class="crumb"><a class="crumb-btn" href="#home">← All Experiments</a> / Experiment 14</p>
+    <span class="badge-pill" style="color:var(--accent);background:var(--accent-glow);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;">O(n log n) / O(n²)</span>
+  </div>
+  <h1><span class="num">14</span> Job Sequencing &amp; Activity Selection</h1>
+<section class="card "><h2>Aim</h2><p>To implement Greedy scheduling algorithms: (1) Job Sequencing with Deadlines to maximize profit, and (2) Activity Selection to maximize non-overlapping activities.</p></section>
+<section class="card "><h2>Time Complexity</h2><table><tr><th>Case</th><th>Time Complexity</th></tr><tr><td>Best</td><td>O(n log n) – Activity Selection (with sorting); O(n) if pre-sorted</td></tr><tr><td>Average</td><td>O(n²) – Job Sequencing with linear slot search</td></tr><tr><td>Worst</td><td>O(n²) – Job Sequencing (O(n log n) using Disjoint Set Union)</td></tr></table></section>
+<section class="card "><h2>Space Complexity</h2><p>O(max_deadline) for Job Sequencing slots; O(1) for Activity Selection</p></section>
+<section class="card "><h2>Recurrence Relation</h2><p class='rec'>No recurrence (iterative Greedy). Job Sequencing: T(n) = O(n log n + n·d) = O(n²). Activity Selection: T(n) = O(n log n).</p></section>
+<section class="card "><h2>Algorithm</h2><ol><li>Job Sequencing: Sort jobs in descending order of profit and find the maximum deadline.</li><li>For each job, assign it to the latest free time slot t &lt;= deadline[i] and add its profit.</li><li>Activity Selection: Sort activities in ascending order of their finish times.</li><li>Select the first activity, then greedily pick each next activity whose start[i] &gt;= last_finish.</li><li>Print scheduled jobs with total profit and the selected non-overlapping activities.</li></ol></section>
+<section class="card "><h2>Code</h2><div class="codehead"><span>Original code (q14.c)</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+
+void jobSequencing() {
+    char id[] = {&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;};
+    int dead[] = {2, 1, 2, 1, 3}, prof[] = {100, 19, 27, 25, 15}, n = 5;
+
+    for (int i = 0; i &lt; n - 1; i++)
+        for (int j = i + 1; j &lt; n; j++)
+            if (prof[j] &gt; prof[i]) {
+                int tp = prof[i]; prof[i] = prof[j]; prof[j] = tp;
+                int td = dead[i]; dead[i] = dead[j]; dead[j] = td;
+                char ti = id[i]; id[i] = id[j]; id[j] = ti;
+            }
+
+    int slot[4] = {0}, total = 0;
+    printf(&quot;Scheduled Jobs: &quot;);
+    for (int i = 0; i &lt; n; i++) {
+        for (int t = dead[i]; t &gt;= 1; t--) {
+            if (!slot[t]) {
+                slot[t] = 1;
+                total += prof[i];
+                printf(&quot;%c &quot;, id[i]);
+                break;
+            }
+        }
+    }
+    printf(&quot;| Total Profit = %d\n&quot;, total);
+}
+
+void activitySelection() {
+    int s[] = {1, 3, 0, 5, 8, 5}, f[] = {2, 4, 6, 7, 9, 9}, n = 6;
+    printf(&quot;Selected Activities (0-indexed): 0 &quot;);
+    int last = 0;
+    for (int i = 1; i &lt; n; i++) {
+        if (s[i] &gt;= f[last]) {
+            printf(&quot;%d &quot;, i);
+            last = i;
+        }
+    }
+    printf(&quot;\n&quot;);
+}
+
+int main() {
+    jobSequencing();
+    activitySelection();
+    return 0;
+}</code></pre></section>
+<section class="card "><h2>Sample Input / Output</h2><div class="io"><div><h3>Sample Input</h3><pre class="plain">Jobs: (A,2,100), (B,1,19), (C,2,27), (D,1,25), (E,3,15) | Activities: s={1,3,0,5,8,5}, f={2,4,6,7,9,9}</pre></div><div><h3>Sample Output</h3><pre class="plain">Scheduled Jobs: A C E | Total Profit = 142
+Selected Activities (0-indexed): 0 1 3 4</pre></div></div></section>
+<section class="card "><h2>Generalised Code (Short Version)</h2><div class="codehead"><span>Generalised short version</span><button class="copy">Copy</button></div><pre><code class="lang-c">#include &lt;stdio.h&gt;
+int main() {
+    char id[] = {&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;,&#x27;D&#x27;,&#x27;E&#x27;};
+    int d[] = {2,1,2,1,3}, p[] = {100,19,27,25,15}, slot[4] = {0}, tot = 0;
+    for (int i = 0; i &lt; 5; i++)
+        for (int j = i + 1; j &lt; 5; j++)
+            if (p[j] &gt; p[i]) {
+                int t = p[i]; p[i] = p[j]; p[j] = t;
+                t = d[i]; d[i] = d[j]; d[j] = t;
+                char c = id[i]; id[i] = id[j]; id[j] = c;
+            }
+    printf(&quot;Jobs: &quot;);
+    for (int i = 0; i &lt; 5; i++)
+        for (int t = d[i]; t &gt; 0; t--)
+            if (!slot[t]) { slot[t] = 1; tot += p[i]; printf(&quot;%c &quot;, id[i]); break; }
+    printf(&quot;(Profit=%d)\nActivities: 0 &quot;, tot);
+    int s[] = {1,3,0,5,8,5}, f[] = {2,4,6,7,9,9}, last = 0;
+    for (int i = 1; i &lt; 6; i++) if (s[i] &gt;= f[last]) { printf(&quot;%d &quot;, i); last = i; }
+    return 0;
+}</code></pre><h3>Output</h3><pre class="plain">Jobs: A C E (Profit=142)
+Activities: 0 1 3 4</pre></section>
+  <div class="pager">
+    <a class="btn" href="#exp-13">← Prev (Fractional Knapsack Problem)</a>
+    <a class="btn" href="#home">☰ All Experiments</a>
+    <span></span>
+  </div>
+</article>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    // 1. Theme persistence (Light / Dark)
+    var root = document.documentElement;
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme) root.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
+
+    var themeBtn = document.getElementById('theme');
+    if (themeBtn) {
+      themeBtn.onclick = function () {
+        var isDark = root.getAttribute('data-theme') === 'dark' ||
+          (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      };
+    }
+
+    // 2. Live search filtering on Home Grid
+    var searchInput = document.getElementById('q');
+    var expCount = document.getElementById('exp-count');
+    var totalExps = 14;
+    if (searchInput) {
+      searchInput.oninput = function () {
+        var val = searchInput.value.toLowerCase().trim();
+        var visible = 0;
+        document.querySelectorAll('.exp').forEach(function (card) {
+          var match = card.textContent.toLowerCase().includes(val);
+          card.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+        if (expCount) {
+          expCount.textContent = val
+            ? 'Showing ' + visible + ' of ' + totalExps + ' experiments'
+            : 'Showing all ' + totalExps + ' experiments';
+        }
+      };
+    }
+
+    // 3. Single-Page Hash Router (#home or #exp-1 .. #exp-14)
+    var homeView = document.getElementById('home-view');
+    var backTopBtn = document.getElementById('back-top-btn');
+    var expViews = document.querySelectorAll('.exp-view');
+
+    function renderRoute() {
+      var hash = (window.location.hash || '#home').replace('#', '');
+      var targetEl = hash.startsWith('exp-') ? document.getElementById(hash) : null;
+
+      if (targetEl) {
+        homeView.classList.add('view-hidden');
+        backTopBtn.classList.remove('view-hidden');
+        expViews.forEach(function (v) {
+          if (v === targetEl) v.classList.remove('view-hidden');
+          else v.classList.add('view-hidden');
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        homeView.classList.remove('view-hidden');
+        backTopBtn.classList.add('view-hidden');
+        expViews.forEach(function (v) { v.classList.add('view-hidden'); });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+    renderRoute();
+
+    // 4. C Syntax Highlighting across all 28 code blocks
+    document.querySelectorAll('code.lang-c').forEach(function (el) {
+      var t = el.textContent
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      t = t.replace(/(&lt;\w+\.h&gt;)/g, '\u0001$1\u0002');
+      el.innerHTML = t.replace(
+        /(\/\/.*)|(#\w+)|(\u0001.*?\u0002)|("(?:\\.|[^"\\])*")|\b(int|void|long|double|char|float|return|if|else|for|while|do|break|typedef|struct|const|clock_t|sizeof)\b|\b(\d+)\b/g,
+        function (m, a, b, c, d, e, f) {
+          if (a) return '<span class="c">' + a + '</span>';
+          if (b) return '<span class="p">' + b + '</span>';
+          if (c) return '<span class="s">' + c.replace(/[\u0001\u0002]/g, '') + '</span>';
+          if (d) return '<span class="s">' + d + '</span>';
+          if (e) return '<span class="k">' + e + '</span>';
+          if (f) return '<span class="n">' + f + '</span>';
+          return m;
+        }
+      ).replace(/[\u0001\u0002]/g, '');
+    });
+
+    // 5. One-click Copy Code buttons
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.onclick = function () {
+        var code = btn.parentElement.nextElementSibling.textContent;
+        (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject())
+          .then(
+            function () { btn.textContent = 'Copied!'; },
+            function () {
+              var ta = document.createElement('textarea');
+              ta.value = code;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+              btn.textContent = 'Copied!';
+            }
+          );
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      };
+    });
+  })();
+  </script>
+</body>
+</html>
